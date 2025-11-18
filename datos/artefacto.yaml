@@ -1,0 +1,31 @@
+#Crear script que se ejecute automáticamente cada vez que subas cambios al repositorio remoto. 
+name: Ejer10_hola_bash
+on:
+   push:
+     branches: [main]
+jobs:
+   ejecurtar-hola:
+      runs-on: ubuntu-latest
+
+      steps:
+         #1.Descargar el código del repositorio
+         - name: Checkout del repositorio
+           uses: actions/checkout@v5
+
+         #Crear carpeta de seguridad
+         - name: Crear copia de seguridad
+           run: |
+              mkdir -p backup
+              cp -r datos backup/
+            
+         #Realizar otra acción: comprimir la copia
+         - name: Comprimir carpeta de backup
+           run: |
+              tar -czf backup.tar.gz backup
+         
+         #Subir artefacto
+         - name: Subir artefacto
+           uses: action/upload-artifact@v5
+           with: 
+              name: copia-seguridad
+              path: backup.tar.gz
